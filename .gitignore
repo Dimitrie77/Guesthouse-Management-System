@@ -1,0 +1,27 @@
+# --- Python (Flask) ---
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# --- Java (JSP/Eclipse/IntelliJ) ---
+.settings/
+build/
+bin/
+.classpath
+.project
+*.class
+target/
+.metadata/
+
+# --- IDE (Visual Studio / VS Code) ---
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+
+# --- Sistem ---
+.DS_Store
+Thumbs.db

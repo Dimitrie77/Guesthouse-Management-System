@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block content %}
+<form action="/camere/sterge_multi" method="POST">
+    
+    <div class="card card-custom border-0 shadow-sm">
+        
+        <div class="card-header bg-success text-white p-4 d-flex justify-content-between align-items-center"
+             style="border-top-left-radius: 12px; border-top-right-radius: 12px;">
+            
+            <h4 class="mb-0">
+                <i class="fas fa-bed me-2"></i> Lista Camere
+            </h4>
+            
+            <div>
+                <button type="submit" class="btn btn-light text-danger fw-bold me-2" onclick="return confirm('Sigur ștergi camerele selectate?')">
+                    <i class="fas fa-trash-alt"></i> Șterge
+                </button>
+                <a href="/camera/adauga" class="btn btn-light text-success fw-bold">
+                    <i class="fas fa-plus"></i> Adaugă Cameră
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0" style="vertical-align: middle;">
+                <thead class="bg-light text-secondary">
+                    <tr>
+                        <th class="ps-4" style="width: 50px;">
+                            <input type="checkbox" class="form-check-input" id="selectAll">
+                        </th>
+                        <th>ID</th>
+                        <th>Număr Cameră</th>
+                        <th>Preț (RON)</th>
+                        <th class="text-end pe-4">Acțiuni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cam in camere %}
+                    <tr>
+                        <td class="ps-4">
+                            <input type="checkbox" class="form-check-input item-checkbox" name="selected_ids" value="{{ cam.idcamera }}">
+                        </td>
+                        <td class="text-muted">#{{ cam.idcamera }}</td>
+                        <td class="fw-bold"><span class="badge bg-light text-dark border">{{ cam.numar }}</span></td>
+                        <td class="fw-bold text-success">{{ cam.pret }} RON</td>
+                        <td class="text-end pe-4">
+                            <a href="/camera/editeaza/{{ cam.idcamera }}" class="btn btn-sm btn-outline-success border-0 bg-light">
+                                <i class="fas fa-pen"></i> Editează
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</form>
+{% endblock %}

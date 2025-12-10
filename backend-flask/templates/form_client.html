@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card p-4">
+        <h3>{{ titlu }}</h3>
+        
+        <form method="POST">
+            <div class="mb-3">
+                <label>Nume:</label>
+                <input type="text" name="nume" class="form-control" value="{{ client.nume if client else '' }}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label>Prenume:</label>
+                <input type="text" name="prenume" class="form-control" value="{{ client.prenume if client else '' }}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label>Email:</label>
+                <input type="email" name="email" class="form-control" value="{{ client.email if client else '' }}">
+            </div>
+            
+            <div class="mb-3">
+                <label>Telefon:</label>
+                <input type="text" name="telefon" class="form-control" value="{{ client.telefon if client else '' }}">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Salvează Modificările</button>
+            <a href="/clienti" class="btn btn-secondary">Anulează</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

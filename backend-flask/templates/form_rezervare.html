@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-custom p-4">
+            <h4 class="mb-4">{{ titlu }}</h4>
+            <form method="POST">
+                <div class="mb-3">
+                    <label>Selectează Client</label>
+                    <select name="idclient" class="form-select" required>
+                        <option value="">-- Alege Client --</option>
+                        {% for c in clienti %}
+                        <option value="{{ c.idclient }}" {% if rezervare.idclient == c.idclient %}selected{% endif %}>
+                            {{ c.nume }} {{ c.prenume }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>Selectează Camera</label>
+                    <select name="idcamera" class="form-select" required>
+                        <option value="">-- Alege Camera --</option>
+                        {% for cam in camere %}
+                        <option value="{{ cam.idcamera }}" {% if rezervare.idcamera == cam.idcamera %}selected{% endif %}>
+                            Camera {{ cam.numar }} - {{ cam.pret }} RON
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>Data Rezervare</label>
+                    <input type="date" name="data_rezervare" class="form-control" value="{{ rezervare.data_rezervare }}" required>
+                </div>
+
+                <button type="submit" class="btn btn-warning w-100 text-white">Salvează Rezervarea</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

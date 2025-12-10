@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% block content %}
+<form action="/rezervari/sterge_multi" method="POST">
+
+    <div class="card card-custom border-0 shadow-sm">
+        
+        <div class="card-header bg-danger text-white p-4 d-flex justify-content-between align-items-center"
+             style="border-top-left-radius: 12px; border-top-right-radius: 12px;">
+            
+            <h4 class="mb-0">
+                <i class="fas fa-calendar-check me-2"></i> Rezervări Active
+            </h4>
+            
+            <div>
+                <button type="submit" class="btn btn-light text-danger fw-bold me-2" onclick="return confirm('Sigur anulezi rezervările selectate?')">
+                    <i class="fas fa-trash-alt"></i> Șterge
+                </button>
+                <a href="/rezervare/adauga" class="btn btn-light text-danger fw-bold">
+                    <i class="fas fa-plus"></i> Rezervare Nouă
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0" style="vertical-align: middle;">
+                <thead class="bg-light text-secondary">
+                    <tr>
+                        <th class="ps-4" style="width: 50px;">
+                            <input type="checkbox" class="form-check-input" id="selectAll">
+                        </th>
+                        <th>ID</th>
+                        <th>Client</th>
+                        <th>Cameră</th>
+                        <th>Preț/Noapte</th>
+                        <th>Dată</th>
+                        <th class="text-end pe-4">Acțiuni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in rezervari %}
+                    <tr>
+                        <td class="ps-4">
+                            <input type="checkbox" class="form-check-input item-checkbox" name="selected_ids" value="{{ r.idrezervare }}">
+                        </td>
+                        <td class="text-muted">#{{ r.idrezervare }}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded-circle p-2 me-2 text-danger">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <span class="fw-bold d-block">{{ r.nume }} {{ r.prenume }}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-danger">{{ r.camera_nr }}</span></td>
+                        <td>{{ r.pret }} RON</td>
+                        <td>{{ r.data_rezervare }}</td>
+                        <td class="text-end pe-4">
+                            <a href="/rezervare/editeaza/{{ r.idrezervare }}" class="btn btn-sm btn-outline-danger border-0 bg-light">
+                                <i class="fas fa-pen"></i> Editează
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</form>
+{% endblock %}
